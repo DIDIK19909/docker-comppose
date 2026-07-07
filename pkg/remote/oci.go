@@ -113,6 +113,14 @@ func (g *ociRemoteLoader) Accept(path string) bool {
 	return strings.HasPrefix(path, OciPrefix)
 }
 
+// InsecureRegistries returns the registry hosts this loader contacts over
+// plain HTTP. Exposed so callers/tests can verify the --insecure-registry
+// flag is propagated into the loader on every OCI load path
+// (docker/compose#13824).
+func (g *ociRemoteLoader) InsecureRegistries() []string {
+	return g.insecureRegistries
+}
+
 //nolint:gocyclo
 func (g *ociRemoteLoader) Load(ctx context.Context, path string) (string, error) {
 	enabled, err := ociRemoteLoaderEnabled()
